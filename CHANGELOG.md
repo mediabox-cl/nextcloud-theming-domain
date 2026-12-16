@@ -1,3 +1,10 @@
+## 35.0.0
+
+- Compatible with Nextcloud 34 and 35 and with PHP 8.4 and 8.5. Nextcloud 31 and 32 are end of life and no longer supported.
+- The theme now also applies to the two-factor authentication page.
+- The app no longer writes `theming.domain.config.php` on installation, as this needed a private Nextcloud API. Existing files keep working.
+- Use PHP attributes instead of annotations and `routes.php`.
+
 ## 33.0.0
 
 - Bump version to 33.0.0 and max-version to 33 to make it compatible with Nextcloud 33+.

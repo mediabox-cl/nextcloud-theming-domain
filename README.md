@@ -1,71 +1,70 @@
-# Nextcloud - Domain Theming
+<!--
+  - SPDX-FileCopyrightText: 2024 Michael Epstein <mepstein@live.cl>
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+# Domain Theming
+
 Customizes the appearance of **Nextcloud** according to the trusted domain from which it is being accessed.
 
-_Note: This application is intended for use by a system administrator as it has no user interface._
+This is a fork of [mediabox-cl/nextcloud-theming-domain](https://github.com/mediabox-cl/nextcloud-theming-domain).
 
-### Important Update for Nextcloud 33+
-
-Nextcloud 33 removes the ScssPhp package. I don't plan to include it as it's very easy to set up a "watcher" and automatically compile the SCSS, or just write plain css...
-
-The `scss` variable in the configuration was replaced with `css` and a new folder with this name was added. The old SCSS folder will remain in the same place.
+| | Supported |
+|---|---|
+| Nextcloud | 33 – 35 |
+| PHP | 8.2 – 8.5 (Nextcloud 35 itself requires 8.3 or newer) |
 
 ## Installation
 
-### Automatic installation (recommended)
-
-Just install it from your **Nextcloud** application catalogue.
-
-### Manual installation
-
-Clone this repository into your **Nextcloud** apps directory:
+Clone this repository into an apps directory of your Nextcloud. The folder must be called `theming_domain`:
 
 ```bash
-cd /var/www/nextcloud/site/apps/
-git clone https://github.com/mediabox-cl/nextcloud-theming-domain theming_domain
-```
-Install it as usual from admin app list or CLI with:
-
-```bash
+cd /var/www/nextcloud/apps/
+git clone https://github.com/plages/nextcloud-theming-domain theming_domain
 cd ..
-sudo -u www-data php occ app:install theming_domain
 sudo -u www-data php occ app:enable theming_domain
 ```
 
-# Configuration
+### Upgrading from 33.0.0 or older
 
-After installing the application, a new configuration file called `theming.domain.config.php` will be created inside the `config` directory. You can use this file to customize the trusted domains (`trusted_domains`) configured in **Nextcloud's** `config.php` file.
+- Your existing `config/theming.domain.config.php` keeps working. The app no longer creates this file for you on a new installation.
+- Nextcloud no longer uses the variable `--image-background-default` that older versions of this README showed. Use `--image-background` instead.
 
-### Configuration keys:
-`version (integer|string)` = CSS Version (Cache Buster)  
-`variables (array)` = Theme variables. Can be used to override the **Nextcloud** Theme Variables (`:root {...}`).  
-`css (string)` = Path to a custom css file relative to the `css` folder inside the APP main folder (`theming_domain`).
+## Configuration
 
-_Note: None of these keys are mandatory, you can use them or not._
+Create the file `theming.domain.config.php` in the `config` directory of Nextcloud. The keys are the domains as listed in `trusted_domains` in `config.php`, including the port if there is one.
 
-### Configuration example:
-
-```
+```php
 <?php
 
-# Domain Theming APP Config file (theming.domain.config.php).
-
-$CONFIG = array(
-    'theming_domain' => array( // APP Config Key
-        'cloud.domain.tld' => array( // Trusted Domain
-            'version' => 1, // CSS Version
-            'variables' => array( // Variables to be overrided
-                '--image-background-default' => "url('/apps/theming/img/background/tommy-chau-already.jpg')"
-            ),
-            'css' => '/default/style.css' // Custom CSS file
-        ),
-        'cloud.domain2.tld' => array(
+$CONFIG = [
+    'theming_domain' => [
+        'cloud.example.com' => [
+            'version' => 1,
+            'variables' => [
+                '--color-primary-element' => '#00679e',
+                '--image-background' => "url('/apps/theming/img/background/tommy-chau-already.jpg')",
+            ],
+            'css' => '/example/style.css',
+        ],
+        'cloud.example.org' => [
             'version' => 355,
-            //...
-        )
-    )
-);
+            // ...
+        ],
+    ],
+];
 ```
 
-## Thanks to:
+All keys are optional:
 
+| Key | Type | Description |
+|---|---|---|
+| `version` | integer or string | Version of the CSS. Browsers cache the CSS for a day, so change this after every change. |
+| `variables` | array | CSS variables to override in `:root`. |
+| `css` | string | Path to a CSS file, relative to the `css` folder of this app. |
+
+The `css` folder is part of the app. If you replace the app folder to update, copy your CSS files over. `git pull` leaves them alone.
+
+## Thanks to
+
+- Michael Epstein, the author of the original app.
 - The **Nextcloud** community and developers.

@@ -2,25 +2,9 @@
 
 declare(strict_types=1);
 
-/*
- * @copyright Copyright (c) 2024 Michael Epstein <mepstein@live.cl>
- *
- * @author Michael Epstein <mepstein@live.cl>
- *
- * @license GNU AGPL version 3 or any later version
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+/**
+ * SPDX-FileCopyrightText: 2024 Michael Epstein <mepstein@live.cl>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace OCA\ThemingDomain\Listeners;
@@ -34,48 +18,34 @@ use OCP\EventDispatcher\IEventListener;
 use OCP\IURLGenerator;
 use OCP\Util;
 
-class ThemingDomainListener implements IEventListener
-{
-    /**
-     * @param ThemingDomain $themingDomain
-     * @param IURLGenerator $urlGenerator
-     */
-    public function __construct(
-        private ThemingDomain $themingDomain,
-        private IURLGenerator $urlGenerator
-    )
-    {
-    }
+/**
+ * @template-implements IEventListener<BeforeLoginTemplateRenderedEvent|BeforeTemplateRenderedEvent>
+ */
+class ThemingDomainListener implements IEventListener {
+	public function __construct(
+		private readonly ThemingDomain $themingDomain,
+		private readonly IURLGenerator $urlGenerator,
+	) {
+	}
 
-    /**
-     * @param Event $event
-     *
-     * @return void
-     */
-    public function handle(Event $event): void
-    {
-        if (!$event instanceof BeforeTemplateRenderedEvent && !$event instanceof BeforeLoginTemplateRenderedEvent) {
-            return;
-        }
+	#[\Override]
+	public function handle(Event $event): void {
+		if (!$event instanceof BeforeTemplateRenderedEvent && !$event instanceof BeforeLoginTemplateRenderedEvent) {
+			return;
+		}
 
-        $data = $this->themingDomain->getData();
+		$data = $this->themingDomain->getData();
+		if ($data === []) {
+			return;
+		}
 
-        if (!$data) {
-            return;
-        }
-
-        // Set the CSS
-        $version = $data['version'] ?? 0;
-        $link = $this->urlGenerator->linkToRoute(
-            Application::APP_ID . '.ThemingDomain.getStylesheet',
-            [
-                'name' => md5($data['host'] . $version)
-            ]
-        );
-
-        Util::addHeader('link', [
-            'rel' => 'stylesheet',
-            'href' => $link
-        ]);
-    }
+		$version = $data['version'] ?? 0;
+		Util::addHeader('link', [
+			'rel' => 'stylesheet',
+			'href' => $this->urlGenerator->linkToRoute(
+				Application::APP_ID . '.ThemingDomain.getStylesheet',
+				['name' => md5($this->themingDomain->getHost() . $version)],
+			),
+		]);
+	}
 }
