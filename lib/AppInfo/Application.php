@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\ThemingDomain\AppInfo;
 
 use OCA\ThemingDomain\Listeners\ThemingDomainListener;
+use OCA\ThemingDomain\Listeners\WallpaperListener;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -27,7 +28,9 @@ class Application extends App implements IBootstrap {
 	#[\Override]
 	public function register(IRegistrationContext $context): void {
 		$context->registerEventListener(BeforeLoginTemplateRenderedEvent::class, ThemingDomainListener::class);
+		$context->registerEventListener(BeforeLoginTemplateRenderedEvent::class, WallpaperListener::class, WallpaperListener::PRIORITY);
 		$context->registerEventListener(BeforeTemplateRenderedEvent::class, ThemingDomainListener::class);
+		$context->registerEventListener(BeforeTemplateRenderedEvent::class, WallpaperListener::class, WallpaperListener::PRIORITY);
 	}
 
 	#[\Override]

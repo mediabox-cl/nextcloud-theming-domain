@@ -8,3 +8,5 @@
 /.php-cs-fixer.cache
 /tests/.phpunit.cache/
 /build/
+*.tsbuildinfo
+/js/*.map

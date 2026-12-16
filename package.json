@@ -1,0 +1,40 @@
+{
+	"name": "theming_domain",
+	"version": "35.1.0",
+	"private": true,
+	"description": "Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.",
+	"license": "AGPL-3.0-or-later",
+	"author": "Domain Theming contributors",
+	"type": "module",
+	"scripts": {
+		"build": "vite build --mode production",
+		"watch": "vite build --mode development --watch",
+		"lint": "eslint src",
+		"typecheck": "vue-tsc --noEmit"
+	},
+	"browserslist": [
+		"extends @nextcloud/browserslist-config"
+	],
+	"engines": {
+		"node": "^22 || ^24"
+	},
+	"dependencies": {
+		"@nextcloud/axios": "^2.6.0",
+		"@nextcloud/initial-state": "^3.0.0",
+		"@nextcloud/l10n": "^3.5.0",
+		"@nextcloud/router": "^3.2.0",
+		"@nextcloud/vue": "^9.15.0",
+		"vue": "^3.5.47"
+	},
+	"devDependencies": {
+		"@nextcloud/browserslist-config": "^3.1.2",
+		"@nextcloud/eslint-config": "^9.1.0",
+		"@nextcloud/vite-config": "^2.5.4",
+		"@vue/tsconfig": "^0.9.1",
+		"eslint": "^10.17.0",
+		"sass": "^1.109.0",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.8",
+		"vue-tsc": "^3.4.2"
+	}
+}

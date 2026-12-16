@@ -64,7 +64,41 @@ All keys are optional:
 
 The `css` folder is part of the app. If you replace the app folder to update, copy your CSS files over. `git pull` leaves them alone.
 
+## Rotating wallpapers per domain
+
+This needs the [Rotating Wallpapers](https://apps.nextcloud.com/apps/rotatingwallpapers) app (tested with version 1.1.0).
+
+1. Upload all wallpapers in **Administration settings → Rotating Wallpapers**.
+2. Go to **Administration settings → Theming → Wallpapers per domain** and choose a domain.
+3. Choose what the domain shows:
+   - **Use the settings of Rotating Wallpapers**: the default.
+   - **Use a selection for this domain**: select the wallpapers, how often they change and optionally one wallpaper for guests and the login page.
+   - **No wallpapers, use the background of the theme**: shows `--image-background` and `--color-background-plain` of the domain.
+
+Good to know:
+
+- Domains with a wildcard in `trusted_domains` are not listed. Add the full domain to `theming.domain.config.php` to configure its wallpapers.
+- Everyone who knows the URL of a wallpaper can open it, on every domain. Do not use confidential images.
+- The settings are kept when the app is disabled or removed. To delete them, run `occ config:app:delete theming_domain wallpapers`.
+
+## Development
+
+```bash
+composer install
+composer run cs:check
+composer run psalm
+composer run test:unit
+
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The built script in `js` is part of the repository, so the app can be installed with `git clone`. Run the build on Linux or macOS: the license plugin of `@nextcloud/vite-config` 2.5.4 hangs on Windows.
+
 ## Thanks to
 
 - Michael Epstein, the author of the original app.
+- Ole Am, the author of Rotating Wallpapers.
 - The **Nextcloud** community and developers.

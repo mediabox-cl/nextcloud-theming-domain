@@ -1,3 +1,7 @@
+## 35.1.0
+
+- Every domain can have its own wallpapers if the [Rotating Wallpapers](https://apps.nextcloud.com/apps/rotatingwallpapers) app is enabled. See the administration settings, section "Theming".
+
 ## 35.0.0
 
 - Compatible with Nextcloud 34 and 35 and with PHP 8.4 and 8.5. Nextcloud 31 and 32 are end of life and no longer supported.

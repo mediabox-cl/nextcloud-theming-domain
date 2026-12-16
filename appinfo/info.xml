@@ -8,8 +8,10 @@
 	<id>theming_domain</id>
 	<name>Domain Theming</name>
 	<summary>Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.</summary>
-	<description><![CDATA[Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.]]></description>
-	<version>35.0.0</version>
+	<description><![CDATA[Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.
+
+Together with the Rotating Wallpapers app, every domain can have its own rotating wallpapers.]]></description>
+	<version>35.1.0</version>
 	<licence>agpl</licence>
 	<author mail="mepstein@live.cl" homepage="https://github.com/mediabox-cl">Michael Epstein</author>
 	<namespace>ThemingDomain</namespace>
@@ -25,4 +27,7 @@
 		<php min-version="8.2" max-version="8.5"/>
 		<nextcloud min-version="33" max-version="35"/>
 	</dependencies>
+	<settings>
+		<admin>OCA\ThemingDomain\Settings\Admin</admin>
+	</settings>
 </info>
