@@ -34,6 +34,9 @@ const current = ref(domains.value[0])
 const status = ref<'' | 'saving' | 'saved' | 'error'>('')
 
 const presets = [
+	{ value: 15, label: t('theming_domain', 'Every 15 seconds') },
+	{ value: 30, label: t('theming_domain', 'Every 30 seconds') },
+	{ value: 60, label: t('theming_domain', 'Every minute') },
 	{ value: 300, label: t('theming_domain', 'Every 5 minutes') },
 	{ value: 1800, label: t('theming_domain', 'Every 30 minutes') },
 	{ value: 3600, label: t('theming_domain', 'Every hour') },

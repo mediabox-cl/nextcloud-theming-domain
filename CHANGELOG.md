@@ -1,3 +1,7 @@
+## 35.1.1
+
+- Wallpapers can also change every 15 seconds, every 30 seconds or every minute.
+
 ## 35.1.0
 
 - Every domain can have its own wallpapers if the [Rotating Wallpapers](https://apps.nextcloud.com/apps/rotatingwallpapers) app is enabled. See the administration settings, section "Theming".

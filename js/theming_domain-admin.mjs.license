@@ -80,7 +80,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 7.8.6
 	- license: ISC
 - theming_domain
-	- version: 35.1.0
+	- version: 35.1.1
 	- license: AGPL-3.0-or-later
 - vite
 	- version: 7.3.8

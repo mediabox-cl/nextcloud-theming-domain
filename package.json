@@ -1,6 +1,6 @@
 {
 	"name": "theming_domain",
-	"version": "35.1.0",
+	"version": "35.1.1",
 	"private": true,
 	"description": "Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.",
 	"license": "AGPL-3.0-or-later",
