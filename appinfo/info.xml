@@ -1,28 +1,33 @@
 <?xml version="1.0"?>
-<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>theming_domain</id>
-    <version>33.0.0</version>
-    <name>Domain Theming</name>
-    <summary>Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.</summary>
-    <description lang="en"><![CDATA[Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.]]></description>
-    <licence>agpl</licence>
-    <author mail="mepstein@live.cl" homepage="https://github.com/mediabox-cl">Michael Epstein</author>
-    <namespace>ThemingDomain</namespace>
-    <category>customization</category>
-    <documentation>
-        <admin>https://github.com/mediabox-cl/nextcloud-theming-domain</admin>
-    </documentation>
-    <bugs>https://github.com/mediabox-cl/nextcloud-theming-domain</bugs>
-    <website>https://github.com/mediabox-cl</website>
-    <repository type="git">https://github.com/mediabox-cl/nextcloud-theming-domain</repository>
-    <screenshot>https://raw.githubusercontent.com/mediabox-cl/nextcloud-theming-domain/main/img/screenshots/nextcloud-01.png</screenshot>
-    <dependencies>
-        <php min-version="8.0" max-version="8.3"/>
-        <nextcloud min-version="31" max-version="33"/>
-    </dependencies>
-    <repair-steps>
-        <install>
-            <step>OCA\ThemingDomain\Migration\InstallConfig</step>
-        </install>
-    </repair-steps>
+<!--
+  - SPDX-FileCopyrightText: 2024 Michael Epstein <mepstein@live.cl>
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>theming_domain</id>
+	<name>Domain Theming</name>
+	<summary>Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.</summary>
+	<description><![CDATA[Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.
+
+Together with the Rotating Wallpapers app, every domain can have its own rotating wallpapers.]]></description>
+	<version>35.1.1</version>
+	<licence>agpl</licence>
+	<author mail="mepstein@live.cl" homepage="https://github.com/mediabox-cl">Michael Epstein</author>
+	<namespace>ThemingDomain</namespace>
+	<documentation>
+		<admin>https://github.com/plages/nextcloud-theming-domain#readme</admin>
+	</documentation>
+	<category>customization</category>
+	<website>https://github.com/plages/nextcloud-theming-domain</website>
+	<bugs>https://github.com/plages/nextcloud-theming-domain/issues</bugs>
+	<repository type="git">https://github.com/plages/nextcloud-theming-domain.git</repository>
+	<screenshot>https://raw.githubusercontent.com/plages/nextcloud-theming-domain/main/img/screenshots/nextcloud-01.png</screenshot>
+	<dependencies>
+		<php min-version="8.2" max-version="8.5"/>
+		<nextcloud min-version="33" max-version="35"/>
+	</dependencies>
+	<settings>
+		<admin>OCA\ThemingDomain\Settings\Admin</admin>
+	</settings>
 </info>

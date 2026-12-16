@@ -1,0 +1,37 @@
+{
+	"name": "plages/nextcloud-theming-domain",
+	"description": "Customizes the appearance of Nextcloud according to the trusted domain from which it is being accessed.",
+	"type": "project",
+	"license": "AGPL-3.0-or-later",
+	"require": {
+		"php": ">=8.2 <8.6"
+	},
+	"require-dev": {
+		"nextcloud/coding-standard": "^1.4",
+		"nextcloud/ocp": "dev-stable33",
+		"phpunit/phpunit": "^11.5",
+		"psr/container": "^2.0",
+		"psr/log": "^3.0",
+		"vimeo/psalm": "^6.0"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"OCA\\ThemingDomain\\": "lib/",
+			"OCA\\ThemingDomain\\Tests\\": "tests/",
+			"OCP\\": "vendor/nextcloud/ocp/OCP"
+		}
+	},
+	"scripts": {
+		"lint": "find lib tests templates -name '*.php' -print0 | xargs -0 -n1 php -l",
+		"cs:check": "php-cs-fixer fix --dry-run --diff",
+		"cs:fix": "php-cs-fixer fix",
+		"psalm": "psalm --no-cache",
+		"test:unit": "phpunit -c tests/phpunit.xml"
+	},
+	"config": {
+		"platform": {
+			"php": "8.2.27"
+		},
+		"sort-packages": true
+	}
+}

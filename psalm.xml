@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 Domain Theming contributors
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<psalm errorLevel="3"
+	findUnusedCode="false"
+	phpVersion="8.2"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://getpsalm.org/schema/config"
+	xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd">
+	<projectFiles>
+		<directory name="lib"/>
+		<ignoreFiles>
+			<directory name="vendor"/>
+		</ignoreFiles>
+	</projectFiles>
+	<issueHandlers>
+		<UndefinedAttributeClass>
+			<errorLevel type="suppress">
+				<!-- Since Nextcloud 34, older versions use the annotation -->
+				<referencedClass name="OCP\AppFramework\Http\Attribute\NoTwoFactorRequired"/>
+			</errorLevel>
+		</UndefinedAttributeClass>
+	</issueHandlers>
+	<extraFiles>
+		<directory name="vendor"/>
+	</extraFiles>
+</psalm>

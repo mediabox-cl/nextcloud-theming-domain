@@ -2,25 +2,9 @@
 
 declare(strict_types=1);
 
-/*
- * @copyright Copyright (c) 2024 Michael Epstein <mepstein@live.cl>
- *
- * @author Michael Epstein <mepstein@live.cl>
- *
- * @license GNU AGPL version 3 or any later version
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+/**
+ * SPDX-FileCopyrightText: 2024 Michael Epstein <mepstein@live.cl>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace OCA\ThemingDomain;
@@ -29,76 +13,63 @@ use OCA\ThemingDomain\AppInfo\Application;
 use OCP\IConfig;
 use OCP\IRequest;
 
-class ThemingDomain
-{
-    /**
-     * @var array
-     */
-    private array $data;
+/**
+ * The theme configured for the domain of the current request
+ */
+class ThemingDomain {
+	private readonly string $host;
 
-    /**
-     * @param IRequest $request
-     * @param IConfig $config
-     */
-    public function __construct(
-        private IRequest $request,
-        private IConfig  $config,
-    )
-    {
-        $host = $this->request->getServerHost();
-        $domains = $this->config->getSystemValue(Application::APP_ID, []);
+	/** @var array<string, mixed> */
+	private readonly array $data;
 
-        if (isset($domains[$host]) && is_array($domains[$host])) {
-            $this->data = $domains[$host];
-            $this->data['host'] = $host;
-        } else {
-            $this->data = [];
-        }
-    }
+	public function __construct(
+		IRequest $request,
+		IConfig $config,
+	) {
+		$this->host = $request->getServerHost();
 
-    /**
-     * Get Domain data
-     *
-     * @return array
-     */
-    public function getData()
-    {
-        return $this->data;
-    }
+		$domains = $config->getSystemValue(Application::APP_ID, []);
+		$data = is_array($domains) ? ($domains[$this->host] ?? []) : [];
+		$this->data = is_array($data) ? $data : [];
+	}
 
-    /**
-     * Get CSS for the server host
-     *
-     * @return string
-     */
-    public function getCss(): string
-    {
-        $content = $variables = $css = '';
+	public function getHost(): string {
+		return $this->host;
+	}
 
-        if (isset($this->data['variables']) && is_array($this->data['variables'])) {
-            foreach ($this->data['variables'] as $key => $value) {
-                if (!is_string($value)) {
-                    continue;
-                }
-                $variables .= " $key: $value;\n";
-            }
-        }
+	/**
+	 * @return array<string, mixed>
+	 */
+	public function getData(): array {
+		return $this->data;
+	}
 
-        if (isset($this->data['css']) && is_string($this->data['css'])) {
-            $file = dirname(__DIR__) . '/css/' . ltrim($this->data['css'], '/');
-            if (is_file($file)) {
-                $css = file_get_contents($file);
-            }
-        }
+	/**
+	 * Get the CSS for the domain
+	 */
+	public function getCss(): string {
+		$parts = [];
 
-        if ($variables) {
-            $content .= ":root {\n$variables}\n";
-        }
+		$variables = '';
+		if (is_array($this->data['variables'] ?? null)) {
+			foreach ($this->data['variables'] as $key => $value) {
+				if (is_string($value)) {
+					$variables .= "\t$key: $value;\n";
+				}
+			}
+		}
+		if ($variables !== '') {
+			$parts[] = ":root {\n$variables}\n";
+		}
 
-        if ($css) {
-            $content .= $content ? "\n$css" : $css;
-        }
+		if (is_string($this->data['css'] ?? null)) {
+			$file = dirname(__DIR__) . '/css/' . ltrim($this->data['css'], '/');
+			$css = is_file($file) ? file_get_contents($file) : false;
+			if ($css !== false && $css !== '') {
+				$parts[] = $css;
+			}
+		}
 
-        return $content;
-    }
+		return implode("\n", $parts);
+	}
 }

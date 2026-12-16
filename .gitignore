@@ -2,3 +2,11 @@
 !/scss/.gitkeep
 /css/*
 !/css/.gitkeep
+/vendor/
+/vendor-bin/*/vendor/
+/node_modules/
+/.php-cs-fixer.cache
+/tests/.phpunit.cache/
+/build/
+*.tsbuildinfo
+/js/*.map

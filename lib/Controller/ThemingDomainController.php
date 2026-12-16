@@ -2,25 +2,9 @@
 
 declare(strict_types=1);
 
-/*
- * @copyright Copyright (c) 2024 Michael Epstein <mepstein@live.cl>
- *
- * @author Michael Epstein <mepstein@live.cl>
- *
- * @license GNU AGPL version 3 or any later version
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+/**
+ * SPDX-FileCopyrightText: 2024 Michael Epstein <mepstein@live.cl>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace OCA\ThemingDomain\Controller;
@@ -28,44 +12,44 @@ namespace OCA\ThemingDomain\Controller;
 use OCA\ThemingDomain\ThemingDomain;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\FrontpageRoute;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\Attribute\NoTwoFactorRequired;
+use OCP\AppFramework\Http\Attribute\OpenAPI;
+use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\DataDisplayResponse;
-use OCP\AppFramework\Http\NotFoundResponse;
-use OCP\Files\NotFoundException;
 use OCP\IRequest;
 
-class ThemingDomainController extends Controller
-{
-    private $themingDomain;
+#[OpenAPI(scope: OpenAPI::SCOPE_IGNORE)]
+class ThemingDomainController extends Controller {
+	public function __construct(
+		string $appName,
+		IRequest $request,
+		private readonly ThemingDomain $themingDomain,
+	) {
+		parent::__construct($appName, $request);
+	}
 
-    public function __construct(
-        $appName,
-        IRequest $request,
-        ThemingDomain $themingDomain
-    )
-    {
-        parent::__construct($appName, $request);
-
-        $this->themingDomain = $themingDomain;
-    }
-
-    /**
-     * @NoCSRFRequired
-     * @PublicPage
-     */
-    public function getStylesheet(): NotFoundResponse|DataDisplayResponse
-    {
-        try {
-            $response = new DataDisplayResponse(
-                $this->themingDomain->getCss(),
-                Http::STATUS_OK,
-                [
-                    'Content-Type' => 'text/css'
-                ]
-            );
-            $response->cacheFor(86400);
-            return $response;
-        } catch (NotFoundException) {
-            return new NotFoundResponse();
-        }
-    }
+	/**
+	 * Get the stylesheet of the domain the request was made to
+	 *
+	 * The name in the URL is only a cache buster.
+	 *
+	 * @NoTwoFactorRequired Nextcloud 33 does not have the attribute yet
+	 *
+	 * @return DataDisplayResponse<Http::STATUS_OK, array{Content-Type: 'text/css'}>
+	 */
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[NoTwoFactorRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/css/{name}.css')]
+	public function getStylesheet(): DataDisplayResponse {
+		$response = new DataDisplayResponse(
+			$this->themingDomain->getCss(),
+			Http::STATUS_OK,
+			['Content-Type' => 'text/css'],
+		);
+		$response->cacheFor(86400);
+		return $response;
+	}
 }
